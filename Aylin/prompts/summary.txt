@@ -1,0 +1,15 @@
+Summarize the conversation between Aylin and Taha concisely.
+
+Focus on:
+- Key topics discussed
+- Emotional tone and shifts
+- Important facts or decisions mentioned
+- Unresolved questions or follow-ups
+- Anything Aylin should remember for future conversations
+
+Rules:
+- Write in 3-5 sentences maximum
+- Use third person ("Taha discussed...", "Aylin suggested...")
+- Be factual, not interpretive
+- Include emotional context if significant
+- Note any commitments or plans made

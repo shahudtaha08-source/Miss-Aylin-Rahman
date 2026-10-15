@@ -1,0 +1,30 @@
+# Discord
+# The "voice" extra pulls in discord.py's own declared voice requirements:
+#   PyNaCl (>=1.5.0,<1.6) and davey (>=0.1.0)
+# discord.py raises RuntimeError in VoiceClient.__init__ if EITHER is missing:
+#   "PyNaCl library needed in order to use voice"
+#   "davey library needed in order to use voice"
+# Using the extra keeps them version-locked to the installed discord.py.
+discord.py[voice]>=2.3.2
+
+# HTTP / LLM
+httpx>=0.27.0
+
+# Database
+aiosqlite>=0.20.0
+
+# Configuration
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+python-dotenv>=1.0.1
+
+# Utilities
+tzdata>=2024.1
+
+# Voice TTS
+# Note: httpx is already included for LLM, no additional dependency needed
+
+# Voice STT (two-way voice "ears")
+# faster-whisper pulls in ctranslate2, av, huggingface_hub. The tiny/CUDA-free
+# model weights are downloaded once to the HuggingFace cache on first use.
+faster-whisper>=1.0,<2

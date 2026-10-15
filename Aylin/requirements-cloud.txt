@@ -1,0 +1,52 @@
+# Aylin Rahman — CLOUD (TEXT-ONLY) deployment dependencies
+# =========================================================
+# Install with:  pip install -r requirements-cloud.txt
+#
+# SCOPE: exactly what `python main.py` needs to boot and hold normal
+# Discord TEXT conversations (brain, personality, memory, OpenRouter, DB).
+#
+# DELIBERATELY EXCLUDED — all voice/TTS-only dependencies:
+#   chatterbox-tts, torch, torchaudio, transformers, diffusers,
+#   numpy, librosa, soundfile, pydub, scipy, resampy, fastapi, uvicorn
+# Those live in services/chatterbox/requirements.txt and run in a SEPARATE
+# process (the local full setup, see requirements.txt + README).
+#
+# The bot's voice code is an HTTP client (voice/chatterbox_provider.py talks to
+# the Chatterbox service over httpx and parses WAV headers with `struct`).
+# It never imports torch/chatterbox/numpy, so `import main` succeeds with this
+# file alone. `!tts_chatterbox` is owner-only and simply reports the service as
+# unavailable when CHATTERBOX_TTS_URL is not reachable. Text behavior,
+# brain, personality, memory and OpenRouter are untouched.
+
+# Discord
+# The "voice" extra pulls in discord.py's own declared voice requirements:
+#   PyNaCl (>=1.5.0,<1.6) and davey (>=0.1.0)
+# These are ~2 MB of prebuilt/pure-Python wheels — NOT the ML stack — and keep
+# the voice handshake available if a Chatterbox service is ever pointed at
+# remotely. Safe to drop the "[voice]" extra for a strictly text-only deploy:
+# discord.py guards both imports, so the bot still starts (it would only fail
+# later, on an actual voice-channel connect).
+discord.py[voice]>=2.3.2
+
+# HTTP
+# aiohttp is imported directly by main.py (ClientError handling); it is also a
+# hard dependency of discord.py. Declared explicitly so nothing relies on a
+# transitive pin.
+aiohttp>=3.9.0
+# httpx is the OpenRouter LLM transport (brain/llm_client.py) and the transport
+# for both voice providers.
+httpx>=0.27.0
+
+# Database
+aiosqlite>=0.20.0
+
+# Configuration
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+# python-dotenv is required by pydantic-settings to honour env_file=".env"
+python-dotenv>=1.0.1
+
+# Utilities
+# tzdata backs zoneinfo for scheduler_timezone (default "Asia/Karachi"), which
+# has no system tz database on Windows and can be missing on slim containers.
+tzdata>=2024.1

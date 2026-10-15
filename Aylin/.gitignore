@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Environment
+.env
+.venv/
+.venv-reference/
+venv/
+env/
+
+# Data & Logs
+data/
+logs/*.log
+!logs/.gitkeep
+*.pid
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+chatterbox_*
+chbx_*
+*.log
+
+# Database
+*.db
+*.db-wal
+*.db-shm

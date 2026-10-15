@@ -1,0 +1,6 @@
+﻿fastapi
+uvicorn[standard]
+httpx
+chatterbox-tts==0.1.7
+torch
+torchaudio

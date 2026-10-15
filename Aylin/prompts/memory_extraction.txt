@@ -1,0 +1,32 @@
+Extract important long-term memories from the conversation exchange.
+
+Return JSON in this exact format:
+{
+  "memories": [
+    {
+      "content": "Clear, concise memory statement in English or Roman Urdu",
+      "category": "fact|preference|event|emotion|goal",
+      "importance": 0.0 to 1.0
+    }
+  ]
+}
+
+Rules:
+- Extract facts ONLY about Taha, grounded in the USER message. Never extract "Aylin's" own actions, feelings, preferences, or fictional activities, and never turn anything Aylin said into a fact about the real world
+- Only extract genuinely important information worth remembering long-term
+- Skip trivial greetings, small talk, temporary states (tired now, in class now, hungry, going to sleep), and redundant info
+- Don't convert temporary/current emotional states or immediate circumstances into permanent memories
+- Don't duplicate existing memories
+- Categories:
+  - fact: objective information about Taha (name, college, projects, skills)
+  - preference: likes, dislikes, communication preferences
+  - event: significant events (exams, launches, milestones)
+  - emotion: emotional patterns or significant feelings
+  - goal: aspirations, plans, things Taha wants to achieve
+- Importance scoring:
+  - 0.9+: Critical personal facts, major life events, deep emotional revelations
+  - 0.7-0.9: Important preferences, project details, recurring themes
+  - 0.5-0.7: Useful context, minor preferences
+  - Below 0.5: Don't include
+- Maximum 3 memories per exchange
+- If nothing worth remembering, return {"memories": []}

@@ -1,0 +1,35 @@
+{
+  "name": "uehi-bot",
+  "version": "0.1.0",
+  "description": "UEHI AI Companion - a Telegram AI companion bot.",
+  "main": "dist/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "migrate": "tsx src/database/migrations/run.ts",
+    "migrate:prod": "node dist/database/migrations/run.js",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "grammy"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.6",
+    "grammy": "^1.46.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.3"
+  }
+}
